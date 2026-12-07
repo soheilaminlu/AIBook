@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIBOOK</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<aside class="librarySidebar" aria-label="کتابخانه ی من">
+<div class="libraryBrand"><span class="libraryMark">▤</span><div><strong>کتابخانه ی من</strong><small>AIBOOK · همراه مطالعه</small></div></div>
+<div class="libraryIntro"><b>هر کتاب، یک دنیای تازه</b><p>کتاب‌هایت را اضافه کن و از همان صفحه‌ای که بودی، ادامه بده.</p></div>
+<button id="addBook" class="primaryButton">＋ افزودن کتاب PDF</button>
+<label class="searchLabel" for="librarySearch">جست‌وجو در کتابخانه</label><input id="librarySearch" type="search" placeholder="نام کتاب را بنویس…">
+<div class="libraryHeading"><h2>کتاب‌های من</h2><span id="libraryCount">۰ کتاب</span></div>
+<div id="libraryCards" class="libraryCards" aria-live="polite"></div>
+<div class="libraryFooter"><span class="saveDot"></span><div><b>ادامه از آخرین صفحه</b><small>جای مطالعه‌ات خودکار ذخیره می‌شود</small></div></div>
+</aside>
+<div class="readerShell">
+<header><div class="brand"><span class="mark">AI</span><div><p>همراه با ترجمهٔ فارسی</p></div></div><div id="cacheCount" class="muted"></div></header>
+<nav class="library" aria-label="کتابخانه"><button id="importBook">وارد کردن PDF</button><input id="pdfFile" type="file" accept="application/pdf,.pdf" hidden><label for="bookList">کتاب‌ها</label><select id="bookList" aria-label="انتخاب کتاب"><option value="">لطفا کتاب pdf را بارگذاری کنید</option></select><span id="importStatus" role="status" aria-live="polite">PDF متنی یا اسکن‌شده · حداکثر ۱۰۰ مگابایت</span></nav>
+<main>
+<section class="panel translation"><div class="panelTitle"><h2>ترجمهٔ فارسی</h2><span id="status" role="status" aria-live="polite">در حال بارگذاری</span></div><div class="readingTools" role="group" aria-label="تنظیمات متن فارسی"><button id="boldText" aria-pressed="false">بولد</button><button id="smaller" aria-label="کوچک‌تر کردن متن">−</button><output id="fontSize" aria-label="اندازهٔ متن"></output><button id="larger" aria-label="بزرگ‌تر کردن متن">+</button></div><div id="translation" tabindex="0" aria-label="ترجمه؛ قابل پیمایش" class="translationText" aria-live="polite"></div><p class="notice">ترجمهٔ ماشینی با Google Translate؛ متن صفحه برای ترجمه ارسال می‌شود. ترجمه‌های ذخیره‌شده بدون اینترنت قابل خواندن‌اند.</p></section>
+<aside class="readingProgress" aria-label="پیشرفت مطالعه"><span id="progressText" aria-live="polite"></span><div id="readingMeter" class="track" role="progressbar" aria-label="موقعیت مطالعه در کتاب" aria-valuemin="1" aria-valuenow="1"><div id="progress"></div></div><span id="progressPercent"></span></aside>
+<section class="panel original"><div class="panelTitle"><h2>صفحهٔ کتاب</h2><span id="pageLabel"></span></div><div id="paper" tabindex="0" aria-label="صفحهٔ کتاب؛ قابل پیمایش"><p id="emptyBook" dir="rtl">لطفا کتاب pdf را بارگذاری کنید</p><canvas hidden id="pdfCanvas" aria-label="صفحهٔ اصلی کتاب"></canvas><p id="pdfError" hidden></p></div><button id="prev" class="pageArrow" aria-label="صفحهٔ قبل" title="صفحهٔ قبل" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><button id="next" class="pageArrow" aria-label="صفحهٔ بعد" title="صفحهٔ بعد" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button></section>
+</main></div><script type="module" src="/app.js"></script></body></html>
